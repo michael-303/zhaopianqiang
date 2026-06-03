@@ -27,7 +27,7 @@ $(window).ready(function () {
 	
 	//文字弹窗---------------------------------------
 
-	//popDiv.sysPopInit()
+	popDiv.sysPopInit()
 	//lSysPop.textPop("标题","内容")
 	//lSysPop.qPop("问题弹窗")
 	/* 
@@ -287,8 +287,10 @@ $(window).ready(function () {
 		//op.sObj.iv=timeMD5()
 		//op.sObj.token=getUserToken(op.sObj.iv)
 		
+		var ajaxType = url === "data.json" ? "get" : "post";
+
 		$.ajax({
-			type: 'post',
+			type: ajaxType,
 			async: true,
 			data:op.data,
 			url:baseUrl+url,
@@ -309,7 +311,11 @@ $(window).ready(function () {
 				console.log(baseUrl+url);
 				console.log(JSON.stringify(op.data));
 				console.log(d);
-				if(d.code==200)
+
+				// Fix: Ensure we correctly interpret d.data vs d
+				var isLocalJson = url === "data.json" && (d.data || d.constructor === Array || d.constructor === Object);
+
+				if(isLocalJson || d.code == 0 || d.code==200 || d.success == true || d.Success==true || d.code==undefined)
 				{
 					if(op.su!=undefined) op.su(d)
 				}else{
@@ -318,7 +324,11 @@ $(window).ready(function () {
 					{
 						op.fail(d)
 					}else{
-						lSysPop.textPop(d.msg,"",op.afterFailClick)
+						if(typeof lSysPop !== 'undefined' && lSysPop.textPop) {
+							lSysPop.textPop(d.msg,"",op.afterFailClick)
+						} else {
+							console.error(d.msg);
+						}
 						if(op.afterFail!=undefined) op.afterFail()
 						//lSysPop.textPop(d.msg)
 						//showInfo(d.msg,op.fail_click)
@@ -333,9 +343,13 @@ $(window).ready(function () {
 				console.log(e,e2,e3,e4,e5,this);
 				lloading.close()
 				
-				lSysPop.textPop("网络错误请稍后再试",url,function(e) {
-					if(e=="重试") ajax(url,op)
-				},{eBtnName:"重试",qBtn:true})
+				if(typeof lSysPop !== 'undefined' && lSysPop.textPop) {
+					lSysPop.textPop("网络错误请稍后再试",url,function(e) {
+						if(e=="重试") ajax(url,op)
+					},{eBtnName:"重试",qBtn:true})
+				} else {
+					console.error("网络错误请稍后再试", url);
+				}
 
 				if(op.error!=undefined) op.error()
 				//lSysPop.textPop("网络错误请稍后再试")
@@ -1132,7 +1146,7 @@ $(window).ready(function () {
 	loadD()
 	function loadD(){
 		pData.rUrl= urlObj.rUrl
-		if(pData.rUrl==undefined || pData.rUrl=="") pData.rUrl = "//chantecaille.legions.com.cn/Api/index"
+		if(pData.rUrl==undefined || pData.rUrl=="") pData.rUrl = "data.json"
 
 		ajax(pData.rUrl,{
 			su(d){
@@ -1479,42 +1493,15 @@ $(window).ready(function () {
 				TweenMax.to(pDiv.imgDivArr[i].video,0,{autoAlpha:0})
 
 				pDiv.imgDivArr[i].video.style.pointerEvents = "none";
-				pDiv.imgDivArr[i].video.style.background="rgba(0,0,0,0)"
-				//data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><circle cx='50' cy='50' r='40' fill='red'/></svg>
-				
-				// data:image/svg+xml, 用这种方式显示需要把svg中的 # 替换成 %23
-				pDiv.imgDivArr[i].playBtn = lu.img(`data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" version="1.1" t="1725979896239" class="icon" viewBox="0 0 1024 1024" p-id="4480" width="256" height="256"><path d="M512 0C230.4 0 0 230.4 0 512s230.4 512 512 512 512-230.4 512-512S793.6 0 512 0z m0 981.333333C253.866667 981.333333 42.666667 770.133333 42.666667 512S253.866667 42.666667 512 42.666667s469.333333 211.2 469.333333 469.333333-211.2 469.333333-469.333333 469.333333z" fill="%23ffffff" p-id="4481"></path><path d="M672 441.6l-170.666667-113.066667c-57.6-38.4-106.666667-12.8-106.666666 57.6v256c0 70.4 46.933333 96 106.666666 57.6l170.666667-113.066666c57.6-42.666667 57.6-106.666667 0-145.066667z" fill="%23ffffff" p-id="4482"></path></svg>`,pDiv.imgDivArr[i],0,0,111,111)
+				pDiv.imgDivArr[i].video.style.background="rgba(0,0,0,0)";
+				pDiv.imgDivArr[i].video.muted = true; // Auto-play requires mute in many modern browsers
 
-				pDiv.imgDivArr[i].playBtn.style.cssText+=`
-				filter: drop-shadow(black 0px 0px 10px);
-				`
-
-				TweenMax.to(pDiv.imgDivArr[i].playBtn,0,{left:"50%",x:"-50%",top:"50%",y:"-50%"})
 				TweenMax.to(pDiv.imgDivArr[i].video,0,{left:"50%",x:"-50%",top:"50%",y:"-50%"})
 
-				pDiv.imgDivArr[i].video.btn = pDiv.imgDivArr[i].playBtn
-				//监听pDiv.imgDivArr[i].video的播放状态 播放时隐藏 playbtn
+				//监听pDiv.imgDivArr[i].video的播放状态
 				pDiv.imgDivArr[i].video.addEventListener("play", function(){
-					TweenMax.to(this.btn,0.2,{autoAlpha:0,scale:1.5})
-
 					TweenMax.to(this,0.5,{autoAlpha:1,ease:"power2.in",background:"rgba(0,0,0,1)"})
-				})
-
-				//监听pDiv.imgDivArr[i].video的播放状态 暂停时显示 playbtn
-				pDiv.imgDivArr[i].video.addEventListener("pause", function(){
-					TweenMax.to(this.btn,0.2,{autoAlpha:1,scale:1})
 				});
-
-				(function(i) {
-					lu.btn(pDiv.imgDivArr[i].playBtn, function() {
-						pDiv.imgDivArr[i].video.style.display=""
-						
-						if(pDiv.imgDivArr[i].video.src=="") pDiv.imgDivArr[i].video.src = mArr[i].video.url
-						//pDiv.imgDivArr[i].video.load()
-						pDiv.imgDivArr[i].video.play()
-					});
-				})(i);
-
 			}
 
 			
@@ -1610,7 +1597,12 @@ $(window).ready(function () {
 				if(tImg.video.src=="") tImg.video.src = mArr[tId].video.url
 				// 从头播放
 				tImg.video.currentTime = 0
-				tImg.video.play()
+				var playPromise = tImg.video.play();
+				if (playPromise !== undefined) {
+					playPromise.then(_ => {}).catch(error => {
+						console.log("Auto-play prevented:", error);
+					});
+				}
 				pData.curPlayVideo = tImg.video
 
 				console.log(tImg.video);

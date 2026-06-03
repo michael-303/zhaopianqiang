@@ -1,0 +1,23 @@
+{
+  "data": [
+    [
+      {
+        "title": "WTB科技创新",
+        "description": "测试文字",
+        "material": [
+          {
+            "image": {
+              "url": "data/WTB科技创新/1/1.jpg"
+            },
+            "thumbnail": {
+              "url": "data/WTB科技创新/1/1.jpg"
+            },
+            "video": {
+              "url": "data/WTB科技创新/1/1.mp4"
+            }
+          }
+        ]
+      }
+    ]
+  ]
+}
