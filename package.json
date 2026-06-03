@@ -1,0 +1,26 @@
+{
+  "name": "app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "generate_data.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/michael-303/zhaopianqiang.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/michael-303/zhaopianqiang/issues"
+  },
+  "homepage": "https://github.com/michael-303/zhaopianqiang#readme",
+  "dependencies": {
+    "image-size": "^2.0.2",
+    "playwright": "^1.60.0"
+  }
+}

@@ -7,10 +7,14 @@
         "material": [
           {
             "image": {
-              "url": "data/WTB科技创新/1/1.jpg"
+              "url": "data/WTB科技创新/1/1.jpg",
+              "width": 600,
+              "height": 400
             },
             "thumbnail": {
-              "url": "data/WTB科技创新/1/1.jpg"
+              "url": "data/WTB科技创新/1/1.jpg",
+              "width": 600,
+              "height": 400
             },
             "video": {
               "url": "data/WTB科技创新/1/1.mp4"

@@ -1593,8 +1593,15 @@ $(window).ready(function () {
 			for (var i = 0; i < pDiv.imgDivArr.length; i++) {
 				if(pDiv.imgDivArr[i].video!=undefined)
 				{
-					pDiv.imgDivArr[i].video.pause()
-					pDiv.imgDivArr[i].video.style.pointerEvents = "none";
+					const videoEl = pDiv.imgDivArr[i].video;
+					TweenMax.to(videoEl, 0.5, {
+						autoAlpha: 0,
+						background: "rgba(0,0,0,0)",
+						onComplete: function() {
+							videoEl.pause();
+							videoEl.style.pointerEvents = "none";
+						}
+					});
 				}
 			}
 		}

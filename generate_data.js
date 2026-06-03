@@ -1,5 +1,6 @@
 const fs=require('fs');
 const path=require('path');
+const sizeOf = require('image-size').imageSize;
 const dataDir=path.join(__dirname,'data');
 if(!fs.existsSync(dataDir)){
   console.error('data directory not found!');
@@ -33,7 +34,19 @@ groupFolders.forEach(groupName=>{
       vidUrl=`data/${groupName}/${itemName}/${mp4File}`;
     }
     if(imgUrl!==''){
-      const materialObj={image:{url:imgUrl},thumbnail:{url:imgUrl},video:vidUrl?{url:vidUrl}:''};
+      let dimensions = { width: 500, height: 800 };
+      try {
+        const absoluteImgPath = path.join(__dirname, imgUrl);
+        dimensions = sizeOf(fs.readFileSync(absoluteImgPath));
+      } catch(e) {
+        console.warn('Could not read dimensions for:', imgUrl, e.message);
+      }
+
+      const materialObj = {
+        image: { url: imgUrl, width: dimensions.width, height: dimensions.height },
+        thumbnail: { url: imgUrl, width: dimensions.width, height: dimensions.height },
+        video: vidUrl ? { url: vidUrl } : ''
+      };
       groupItems.push({title:groupName,description:desc,material:[materialObj]});
     }
   });
