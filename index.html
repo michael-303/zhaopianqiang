@@ -1,0 +1,65 @@
+<!DOCTYPE html><html><head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="user-scalable=no, width=750">
+		<meta name="format-detection" content="telephone=no">
+		<title></title>
+	</head>
+
+	<body style="background: #ffffff;">
+		<div id="pdiv" style="position: absolute;left: 0px;top: 0px;height: 5px;width: 1px;background: #56bc3b;"> </div>
+		<!--<div id="proloadsp" style="color: #000;font-size: 22px;top: 55%;width: 100%;text-align: center;position: absolute;left: 0px;font-family: Microsoft YaHei,Arial;">0%</div>-->
+		<!-- 百度统计
+		<div id="" style="display: none;">
+			<script>
+				var _hmt = _hmt || [];
+				(function() {
+					var hm = document.createElement("script");
+					hm.src = "https://hm.baidu.com/hm.js?df7bce860811dff6d735bf39cd099086";
+					var s = document.getElementsByTagName("script")[0];
+					s.parentNode.insertBefore(hm, s);
+				})();
+			</script>
+		</div>
+		-->
+
+		<div id="loadcopy" style="position: absolute;left: 0px;top: 0px;height: 100%;width:100%;font-size:20px;display: flex;align-items: center;justify-content: center;color: rgba(0,0,0,0.2);">Loading...</div>
+	
+	<script src="js/lProload.js" async="" type="text/javascript" charset="utf-8"></script>
+	<script type="text/javascript">
+	var r = "?r=" + Math.random()
+	var jsRoot = "./js/";
+	var jsArr = [
+{url:jsRoot+"jQuery_v1.6.4.min.js"},
+{url:jsRoot+"pixi.min.js"},
+{url:jsRoot+"pixi-filters.js"},
+{url:jsRoot+"md5.min.js"},
+{url:jsRoot+"gsap.min.js"},
+{url:jsRoot+"PixiPlugin.min.js"},
+{url:jsRoot+"Physics2DPlugin.min.js"},
+{url:jsRoot+"Draggable.min.js"},
+{url:jsRoot+"InertiaPlugin.min.js"},
+{url:jsRoot+"CustomEase.min.js"},
+{url:jsRoot+"CustomWiggle.min.js"},
+{url:jsRoot+"wechat_sound.js"},
+{url:jsRoot+"jweixin-1.2.0.js"},
+{url:jsRoot+"howler.min.2.2.3.js"},
+{url:jsRoot+"lUtils_es6.js"},
+{url:jsRoot+"lFlip.js"},
+{url:jsRoot+"lMusicCtrl.js"},
+{url:jsRoot+"lPop.js"},
+{url:jsRoot+"lCoverFlow.js"},
+{url:jsRoot+"lCanvasUtils.js"},
+{url:jsRoot+"lPixiUtil.js"},
+{url:jsRoot+"lFw.js"+r},
+{url:jsRoot+"share.js"+r},
+{url:jsRoot+"main.js"+r}]
+
+	
+		window.addEventListener("load",function() {
+			lProload.load(jsArr)
+		})
+
+		
+	</script>
+
+</body></html>
