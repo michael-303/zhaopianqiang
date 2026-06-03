@@ -1185,19 +1185,36 @@ $(window).ready(function () {
 
 
 							try {
-								pData.oData[j][i].material[k].image = JSON.parse(pData.oData[j][i].material[k].image)
+								if(typeof pData.oData[j][i].material[k].image === 'string'){
+									pData.oData[j][i].material[k].image = JSON.parse(pData.oData[j][i].material[k].image)
+								}
 							} catch (error) {
 								pData.oData[j][i].material[k].image={"url":"img/wh.png","name":"6.jpg","width":256,"height":256}
 							}
 
+							if(!pData.oData[j][i].material[k].image || typeof pData.oData[j][i].material[k].image !== 'object'){
+								pData.oData[j][i].material[k].image={"url":"img/wh.png","name":"6.jpg","width":256,"height":256}
+							}
+
+							if(pData.oData[j][i].material[k].image.width == undefined) pData.oData[j][i].material[k].image.width = 500;
+							if(pData.oData[j][i].material[k].image.height == undefined) pData.oData[j][i].material[k].image.height = 800;
+
 							try {
-								pData.oData[j][i].material[k].thumbnail = JSON.parse(pData.oData[j][i].material[k].thumbnail)
+								if(typeof pData.oData[j][i].material[k].thumbnail === 'string'){
+									pData.oData[j][i].material[k].thumbnail = JSON.parse(pData.oData[j][i].material[k].thumbnail)
+								}
 							} catch (error) {
 								pData.oData[j][i].material[k].thumbnail={"url":"img/wh.png","name":"6.jpg","width":256,"height":256}
 							}
 
+							if(!pData.oData[j][i].material[k].thumbnail || typeof pData.oData[j][i].material[k].thumbnail !== 'object'){
+								pData.oData[j][i].material[k].thumbnail={"url":"img/wh.png","name":"6.jpg","width":256,"height":256}
+							}
+
 							try {
-								pData.oData[j][i].material[k].video = JSON.parse(pData.oData[j][i].material[k].video)
+								if(typeof pData.oData[j][i].material[k].video === 'string' && pData.oData[j][i].material[k].video !== ''){
+									pData.oData[j][i].material[k].video = JSON.parse(pData.oData[j][i].material[k].video)
+								}
 							} catch (error) {
 								pData.oData[j][i].material[k].video=""
 							}
