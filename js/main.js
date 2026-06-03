@@ -426,7 +426,7 @@ $(window).ready(function () {
 		{
 			if(loadingPop==true)
 			{
-				loading.popObj.close()
+					if (loading.popObj) loading.popObj.close()
 				flipPageArr[0].playAni()
 			}else{
 				if(pageSec.curId==0)
@@ -451,9 +451,12 @@ $(window).ready(function () {
 		loading.onOpen = loading.playAni
 		loading.onClose = loading.stopAni
 		loading.soundEf=false
-		popDiv.addZDY(loading,{bgColor:"rgba(0,0,0,0.7)"})
-		//loading.popObj.open()
-
+			if (typeof popDiv !== "undefined") {
+				popDiv.addZDY(loading,{bgColor:"rgba(0,0,0,0.7)"})
+				//loading.popObj.open()
+			} else {
+				console.log("popDiv is undefined, cannot addZDY loading to it");
+			}
 	}else{
 		flipPageArr.push(curFlipPage);
 		loading.playAni()
@@ -732,9 +735,15 @@ $(window).ready(function () {
 		for (var i = 0; i < pData.allData.length; i++){
 			tp.obj = pData.allData[i].thumbnail
 			//if(tp.obj=="") tp.obj={}
-			tp.obj.showSc = pData.smPicH/tp.obj.height
-			tp.obj.showH = pData.smPicH
-			tp.obj.showW =tp.obj.showSc * tp.obj.width
+				if (tp.obj.height) {
+					tp.obj.showSc = pData.smPicH/tp.obj.height
+					tp.obj.showH = pData.smPicH
+					tp.obj.showW =tp.obj.showSc * tp.obj.width
+				} else {
+					tp.obj.showSc = 1
+					tp.obj.showH = pData.smPicH
+					tp.obj.showW = pData.smPicH
+				}
 
 			//console.log(i,tp.obj);
 
@@ -823,7 +832,11 @@ $(window).ready(function () {
 			tp.obj = pData.data[tp.m_rowI][tI].thumbnail
 			
 			//console.log("addPicToRow",tp.obj);
-			tp.sc = pData.smPicH/tp.obj.height
+				if (tp.obj.height) {
+					tp.sc = pData.smPicH/tp.obj.height
+				} else {
+					tp.sc = 1
+				}
 			tp.tArr = pData.picArr[rowI]
 			//console.log("tp.tArr",tp.tArr);
 
@@ -1210,6 +1223,9 @@ $(window).ready(function () {
 							if(!pData.oData[j][i].material[k].thumbnail || typeof pData.oData[j][i].material[k].thumbnail !== 'object'){
 								pData.oData[j][i].material[k].thumbnail={"url":"img/wh.png","name":"6.jpg","width":256,"height":256}
 							}
+
+								if(pData.oData[j][i].material[k].thumbnail.width == undefined) pData.oData[j][i].material[k].thumbnail.width = 500;
+								if(pData.oData[j][i].material[k].thumbnail.height == undefined) pData.oData[j][i].material[k].thumbnail.height = 800;
 
 							try {
 								if(typeof pData.oData[j][i].material[k].video === 'string' && pData.oData[j][i].material[k].video !== ''){
