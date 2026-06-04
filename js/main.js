@@ -68,7 +68,7 @@ $(window).ready(function () {
 	//ltoast.show("请选择背景")
 
 	//debugDiv------------
-	mainDiv.appendChild(window.debugDiv)
+	// mainDiv.appendChild(window.debugDiv)
 	
 	//横屏提示---------------------------------------
 	//lFw.initOTip()
@@ -1589,11 +1589,14 @@ $(window).ready(function () {
 		lcf.addDrag(pDiv.imgGrp,"x")
 
 
-		pDiv.stopAllVideo = function(){
+		pDiv.stopAllVideo = function(excludeVideo){
 			for (var i = 0; i < pDiv.imgDivArr.length; i++) {
 				if(pDiv.imgDivArr[i].video!=undefined)
 				{
 					const videoEl = pDiv.imgDivArr[i].video;
+					if (excludeVideo && videoEl === excludeVideo) {
+						continue;
+					}
 					TweenMax.to(videoEl, 0.5, {
 						autoAlpha: 0,
 						background: "rgba(0,0,0,0)",
@@ -1618,9 +1621,9 @@ $(window).ready(function () {
 		}
 
 		pDiv.onShow=function(){
-			pDiv.stopAllVideo()
 			var tId = (lcf.curPageId)%pDiv.imgDivArr.length
 			var tImg = pDiv.imgDivArr[tId]
+			pDiv.stopAllVideo(tImg.video)
 
 			pDiv.sp1.innerHTML = tImg.oObj.title
 			if(pDiv.sp1.innerHTML=="") pDiv.sp1.innerHTML = "请添加标题"
